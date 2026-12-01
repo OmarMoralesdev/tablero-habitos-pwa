@@ -1,0 +1,9 @@
+*
+!index.html
+!manifest.json
+!sw.js
+!nginx.conf
+!css
+!js
+!icons
+**/.DS_Store

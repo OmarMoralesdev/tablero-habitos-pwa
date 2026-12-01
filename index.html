@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tablero de Hábitos</title>
+  <meta name="description" content="Habit tracker PWA con recordatorios locales y notificaciones push simuladas." />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light only" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="brand-bar" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="wordmark" href="./">hábitos</a>
+    <div class="nav-actions">
+      <button id="install-btn" class="btn secondary small" hidden>Instalar app</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow" id="today-label">Hoy</p>
+    <h1>Pequeños hábitos,<br />grandes resultados</h1>
+    <p class="lead">Registra tu progreso diario y recibe un recordatorio a la hora que elijas.</p>
+    <div class="hero-actions">
+      <button id="new-btn" class="btn primary">Nuevo hábito</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Resumen del día -->
+    <section class="card summary">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="52" />
+        <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" />
+      </svg>
+      <div class="summary-text">
+        <strong id="progress-pct">0%</strong>
+        <span id="progress-label">0 de 0 completados</span>
+        <span class="streak" id="best-streak"></span>
+      </div>
+    </section>
+
+    <!-- Estado de las notificaciones -->
+    <section class="card notif" id="notif-card">
+      <div>
+        <h2>Recordatorios</h2>
+        <p id="notif-status">Comprobando permisos…</p>
+      </div>
+      <button id="perm-btn" class="btn primary">Activar notificaciones</button>
+    </section>
+
+    <!-- Lista de hábitos -->
+    <section>
+      <div class="section-head">
+        <h2>Hábitos de hoy</h2>
+      </div>
+      <ul id="habit-list" class="habit-list"></ul>
+    </section>
+  </main>
+
+  <!-- Diálogo de nuevo / editar hábito -->
+  <dialog id="habit-dialog">
+    <form method="dialog" id="habit-form">
+      <h2 id="dialog-title">Nuevo hábito</h2>
+      <label>Nombre
+        <input name="name" required maxlength="40" placeholder="Ej. Meditar" />
+      </label>
+      <div class="row">
+        <label>Color
+          <input name="color" type="color" value="#8b80f9" />
+        </label>
+        <label>Recordatorio
+          <input name="time" type="time" value="09:00" />
+        </label>
+      </div>
+      <menu>
+        <button type="button" class="btn danger" id="delete-btn" hidden>Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn secondary" id="cancel-btn">Cancelar</button>
+        <button value="save" class="btn primary">Guardar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    // Carga los scripts en orden. Si uno no responde, lo vuelve a pedir en vez de
+    // dejar la página cargando para siempre.
+    (async () => {
+      async function getScript(url) {
+        for (let attempt = 1; attempt <= 5; attempt++) {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 5000);
+          try {
+            const res = await fetch(url, { signal: ctrl.signal });
+            if (res.ok) return await res.text();
+          } catch { /* sin respuesta: se vuelve a intentar */ } finally { clearTimeout(timer); }
+          await new Promise((r) => setTimeout(r, 500));
+        }
+        throw new Error(`No se pudo descargar ${url}`);
+      }
+      try {
+        const urls = ['js/db.js', 'js/app.js'];
+        const sources = await Promise.all(urls.map(getScript));
+        sources.forEach((code, i) => {
+          const s = document.createElement('script');
+          s.textContent = `${code}\n//# sourceURL=${urls[i]}`;
+          document.body.append(s);
+        });
+      } catch (e) {
+        console.error(e);
+        document.querySelector('#notif-status').textContent = 'No se pudo cargar la app. Revisa la conexión y recarga la página.';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: habitos
+
+services:
+  # La app: http://localhost:5173
+  web:
+    build: .
+    image: habitos-pwa:1.0
+    ports:
+      - "127.0.0.1:5173:80"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  # Enlace público HTTPS. Solo se enciende con: --profile compartir
+  tunnel:
+    image: cloudflare/cloudflared:2026.11.2
+    command: tunnel --no-autoupdate --url http://web:80
+    depends_on:
+      web:
+        condition: service_healthy
+    profiles: ["compartir"]

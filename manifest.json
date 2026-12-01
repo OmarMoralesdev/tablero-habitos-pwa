@@ -1,0 +1,49 @@
+{
+  "name": "Tablero de Hábitos",
+  "short_name": "Hábitos",
+  "description": "Seguimiento diario de hábitos con recordatorios locales programados.",
+  "id": "/",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "es-MX",
+  "categories": ["health", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Registrar vaso de agua",
+      "short_name": "Tomé agua",
+      "description": "Marca el hábito de tomar agua como hecho hoy",
+      "url": "./index.html?action=done&habit=agua",
+      "icons": [{ "src": "icons/shortcut-agua.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Registrar ejercicio",
+      "short_name": "Hice ejercicio",
+      "description": "Marca el hábito de ejercicio como hecho hoy",
+      "url": "./index.html?action=done&habit=ejercicio",
+      "icons": [{ "src": "icons/shortcut-ejercicio.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Registrar sesión de estudio",
+      "short_name": "Estudié",
+      "description": "Marca el hábito de estudiar como hecho hoy",
+      "url": "./index.html?action=done&habit=estudio",
+      "icons": [{ "src": "icons/shortcut-estudio.png", "sizes": "96x96", "type": "image/png" }]
+    },
+    {
+      "name": "Nuevo hábito",
+      "short_name": "Nuevo",
+      "description": "Abre el formulario para crear un hábito",
+      "url": "./index.html?action=new",
+      "icons": [{ "src": "icons/shortcut-nuevo.png", "sizes": "96x96", "type": "image/png" }]
+    }
+  ]
+}
